@@ -1,0 +1,16 @@
+{
+  "id": "com.111330.audiovisual",
+  "name": "音乐可视化视频",
+  "version": "1.0.0",
+  "description": "将音频、专辑封面与 LRC/SRT 歌词一键渲染为 1080p 竖屏 (9:16) 或横屏 (16:9) 音乐频谱可视化歌词视频，内置 Canvas 实时风格预览与 FFmpeg 多模式频谱渲染。",
+  "author": "111330",
+  "category": "视频工具",
+  "standalone": true,
+  "main": "main.js",
+  "minAppVersion": "2.13.0",
+  "permissions": [
+    "membership:read",
+    "events:subscribe"
+  ],
+  "icon": "icon.png"
+}

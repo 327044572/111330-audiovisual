@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>音乐可视化视频</title>
+  <link rel="stylesheet" href="../kit/ui/kit.css" />
+  <link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+  <div class="av-shell">
+    <header class="av-topbar">
+      <div class="av-brand">
+        <span class="av-badge">AudioVisual</span>
+        <h1>音乐与播客可视化歌词视频生成器</h1>
+      </div>
+      <div class="av-row">
+        <button id="btn-open-output" class="kit-btn">打开输出目录</button>
+        <button id="btn-pick-output" class="kit-btn">更改输出目录</button>
+      </div>
+    </header>
+
+    <div id="tools-slot"></div>
+
+    <div class="av-grid">
+      <section class="kit-card">
+        <div class="kit-field">
+          <label>音频文件 (.mp3 / .m4a / .flac / .wav)</label>
+          <div class="av-row">
+            <input id="inp-audio" class="kit-input" placeholder="选择歌曲或播客音频..." />
+            <button id="btn-pick-audio" class="kit-btn">选择音频</button>
+          </div>
+        </div>
+
+        <div class="kit-field">
+          <label>专辑封面图（自动生成毛玻璃背景 + 居中卡片）</label>
+          <div class="av-row">
+            <input id="inp-cover" class="kit-input" placeholder="可选：选择封面图片..." />
+            <button id="btn-pick-cover" class="kit-btn">选择封面</button>
+          </div>
+        </div>
+
+        <div class="av-form-2">
+          <div class="kit-field"><label>歌曲 / 播客标题</label><input id="inp-title" class="kit-input" placeholder="显示在频谱上方" /></div>
+          <div class="kit-field"><label>作者 / 歌手</label><input id="inp-artist" class="kit-input" placeholder="副标题" /></div>
+        </div>
+
+        <div class="av-form-2">
+          <div class="kit-field">
+            <label>画幅比例</label>
+            <select id="sel-aspect" class="kit-input">
+              <option value="vertical">竖屏 9:16 (1080×1920)</option>
+              <option value="landscape">横屏 16:9 (1920×1080)</option>
+              <option value="square">方屏 1:1 (1080×1080)</option>
+            </select>
+          </div>
+          <div class="kit-field">
+            <label>频谱动画模式</label>
+            <select id="sel-viz" class="kit-input">
+              <option value="showfreqs">动态柱状频谱 (showfreqs)</option>
+              <option value="showwaves">流畅声波线 (showwaves)</option>
+              <option value="showcqt">音乐音阶频谱 (showcqt)</option>
+              <option value="avectorscope">立体声相环 (avectorscope)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="av-form-3">
+          <div class="kit-field"><label>频谱主色</label><input id="col-accent" class="kit-input" type="color" value="#ec4899" /></div>
+          <div class="kit-field"><label>纯色背景</label><input id="col-bg" class="kit-input" type="color" value="#0f172a" /></div>
+          <div class="kit-field"><label>歌词颜色</label><input id="col-lyric" class="kit-input" type="color" value="#ffffff" /></div>
+        </div>
+
+        <div class="kit-field">
+          <div class="av-head-line">
+            <label>LRC / SRT 歌词字幕</label>
+            <button id="btn-pick-lrc" class="kit-btn">导入 .lrc / .srt</button>
+          </div>
+          <textarea id="inp-lyrics" class="kit-input av-lrc-box" rows="6" placeholder="[00:05.00]在这里粘贴或导入 LRC / SRT 歌词..."></textarea>
+        </div>
+
+        <div class="av-row" style="margin-top:10px">
+          <button id="btn-render" class="kit-btn kit-btn-primary">开始渲染 MP4 视频</button>
+        </div>
+        <div id="av-status" class="av-status"></div>
+      </section>
+
+      <section class="kit-card av-preview-card">
+        <div class="av-head-line">
+          <h2>Canvas 实时构图与频谱预览</h2>
+          <button id="btn-toggle-anim" class="kit-btn">暂停动画</button>
+        </div>
+        <div class="av-canvas-stage">
+          <canvas id="av-canvas" width="360" height="640"></canvas>
+        </div>
+        <div id="av-cue-info" class="av-muted">提示：实际成片将使用 FFmpeg 对音频波形实时采样并烧录 ASS 字幕。</div>
+      </section>
+    </div>
+
+    <div id="jobs-slot"></div>
+  </div>
+
+  <script src="../kit/ui/kit.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
